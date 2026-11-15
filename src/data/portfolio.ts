@@ -1,4 +1,4 @@
-// Central file for all portfolio text content.
+// Central file for all portfolio text content. my portfolio .
 // Edit this file whenever you want to update your bio, projects, skills, or education.
 
 export interface ProjectItem {
