@@ -4,10 +4,13 @@
 export interface ProjectItem {
   title: string
   period: string
+  subtitle?: string
   summary: string
   bullets: string[]
   tags: string[]
   githubUrl?: string
+  certificateUrl?: string
+  certificateLabel?: string
 }
 
 export interface SkillGroup {
@@ -25,6 +28,9 @@ export interface EducationItem {
 export interface ActivityItem {
   role: string
   details: string
+  separator?: string
+  certificateUrl?: string
+  certificateLabel?: string
 }
 
 export const profile = {
@@ -73,7 +79,21 @@ export const projects: ProjectItem[] = [
     githubUrl:
       'https://github.com/sushanth-poojary-27/quick-commerce-data-platform',
   },
- 
+  {
+    title: 'CoCre8: Dual-Platform Club Management',
+    period: 'December 2026',
+    subtitle: 'Team Project (4 Members) • College Problem-Solving App',
+    summary:
+      'Centralised dual-platform application built by a 4-member team to solve fragmented college club operations, event logistics, and manual attendance tracking.',
+    bullets: [
+      'Architected UI/UX workflows in Figma and developed role-based interfaces for club members and committee administrators to streamline event management.',
+      'Engineered a QR-scanning attendance workflow to eliminate manual sign-in bottlenecks and capture real-time student engagement analytics.',
+      "Selected to represent Mithibai College in Engineering & Technology (UG) at the University of Mumbai's 21st Aavishkar Convention (Zonal Round).",
+    ],
+    tags: ['Team Project', 'Problem Solving', 'Figma', 'Role-Based UI', 'QR Attendance'],
+    certificateUrl: '/certificates/sushanth-aavishkar-certificate.pdf',
+    certificateLabel: 'View Certificate',
+  },
 ]
 
 export const skillGroups: SkillGroup[] = [
@@ -106,6 +126,14 @@ export const educationList: EducationItem[] = [
 ]
 
 export const activitiesList: ActivityItem[] = [
+  {
+    role: 'Research Presenter',
+    separator: ' — ',
+    details:
+      '21st Aavishkar Inter-Collegiate Research Convention (Zonal Round), University of Mumbai (Dec 2026) | Engineering & Technology (UG)',
+    certificateUrl: '/certificates/sushanth-aavishkar-certificate.pdf',
+    certificateLabel: 'View Certificate',
+  },
   {
     role: 'Committee Member, Techspark (Mithibai College)',
     details:
