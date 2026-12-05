@@ -1,3 +1,4 @@
+import { Award } from 'lucide-react'
 import { activitiesList, educationList } from '../data/portfolio'
 import { Reveal } from './Reveal'
 
@@ -65,20 +66,47 @@ export function Education() {
           </h3>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           {activitiesList.map((activity, index) => (
             <Reveal key={activity.role} delay={index * 90} className="h-full">
-              <div className="h-full rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:p-7">
-                <div
-                  aria-hidden="true"
-                  className="mb-5 h-0.5 w-8 bg-accent"
-                />
-                <p className="text-base leading-[1.7] text-muted">
-                  <strong className="font-semibold text-ink">
-                    {activity.role}:
-                  </strong>{' '}
-                  {activity.details}
-                </p>
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:p-7">
+                <div>
+                  <div
+                    aria-hidden="true"
+                    className="mb-5 h-0.5 w-8 bg-accent"
+                  />
+                  <p className="text-base leading-[1.7] text-muted">
+                    {activity.separator ? (
+                      <>
+                        <strong className="font-semibold text-ink">
+                          {activity.role}
+                        </strong>
+                        {activity.separator}
+                      </>
+                    ) : (
+                      <>
+                        <strong className="font-semibold text-ink">
+                          {activity.role}:
+                        </strong>{' '}
+                      </>
+                    )}
+                    {activity.details}
+                  </p>
+                </div>
+
+                {activity.certificateUrl && (
+                  <div className="mt-5 border-t border-line pt-4">
+                    <a
+                      href={activity.certificateUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent transition-opacity duration-200 hover:underline"
+                    >
+                      <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{activity.certificateLabel ?? 'View Certificate'} →</span>
+                    </a>
+                  </div>
+                )}
               </div>
             </Reveal>
           ))}
