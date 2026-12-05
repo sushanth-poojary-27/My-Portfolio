@@ -1,3 +1,4 @@
+import { Award, ExternalLink } from 'lucide-react'
 import { projects } from '../data/portfolio'
 import { Reveal } from './Reveal'
 
@@ -45,18 +46,39 @@ export function Projects() {
                         <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                           {project.period}
                         </p>
+                        {project.subtitle && (
+                          <p className="mt-1 text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                            {project.subtitle}
+                          </p>
+                        )}
                       </div>
                     </div>
 
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="shrink-0 text-xs font-semibold uppercase tracking-[0.18em] text-accent transition-opacity duration-200 hover:underline"
-                      >
-                        View on GitHub →
-                      </a>
+                    {(project.certificateUrl || project.githubUrl) && (
+                      <div className="flex shrink-0 flex-wrap items-center gap-3">
+                        {project.certificateUrl && (
+                          <a
+                            href={project.certificateUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-ink shadow-[0_0_18px_rgb(var(--accent)/0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_0_24px_rgb(var(--accent)/0.4)]"
+                          >
+                            <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span>{project.certificateLabel ?? 'View Certificate'}</span>
+                            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="shrink-0 text-xs font-semibold uppercase tracking-[0.18em] text-accent transition-opacity duration-200 hover:underline"
+                          >
+                            View on GitHub →
+                          </a>
+                        )}
+                      </div>
                     )}
                   </div>
 
