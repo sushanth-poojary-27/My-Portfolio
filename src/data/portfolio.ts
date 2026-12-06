@@ -151,4 +151,4 @@ export const activitiesList: ActivityItem[] = [
   },
 ]
 
-//comment //comment 
+//comment 
