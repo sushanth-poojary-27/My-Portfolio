@@ -150,5 +150,3 @@ export const activitiesList: ActivityItem[] = [
       'represented the college twice in inter-collegiate tournaments (Taarang); runner-up in the inter-department tournament (ATS).',
   },
 ]
-
-//comment
